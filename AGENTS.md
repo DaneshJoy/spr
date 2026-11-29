@@ -27,4 +27,8 @@ Base Path: `/courses/spr/` — مرکز: `shahed`
 
 ## وضعیت
 
-Scaffold. `course.json` با `status: "draft"` و `lessons: []`؛ محتوا، Build و Theme در Stage 1.
+Scaffold. `course.json` با `status: "published"` و `lessons: []`. صفحهٔ فرود موقت (Stage 1a) در ریشهٔ مخزن است؛ محتوا، Build و Theme در Stage 1/2.
+
+## Prototype صفحه دوره
+
+`index.html` + `assets/` یک صفحهٔ فرود موقت (بدون Build) برای تست محلی مسیر `/courses/<id>/` است؛ داده از `course.json` خوانده می‌شود. در Stage 2 با خروجی Build جایگزین می‌شود.
