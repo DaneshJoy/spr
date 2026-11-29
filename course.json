@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "spr",
+  "title": {
+    "fa": "SPR",
+    "en": "SPR"
+  },
+  "summary": {
+    "fa": "خلاصه دوره — تکمیل شود",
+    "en": "Course summary — to be completed"
+  },
+  "centers": [
+    "shahed"
+  ],
+  "status": "draft",
+  "defaultLocale": "fa",
+  "lessons": []
+}
