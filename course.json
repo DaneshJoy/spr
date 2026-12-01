@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "spr",
   "title": {
-    "fa": "SPR",
-    "en": "SPR"
+    "fa": "شناسایی آماری الگو",
+    "en": "Statistical Pattern Recognition"
   },
   "summary": {
     "fa": "خلاصه دوره — تکمیل شود",
@@ -12,7 +12,12 @@
   "centers": [
     "shahed"
   ],
+  "cover": "",
   "status": "published",
   "defaultLocale": "fa",
-  "lessons": []
+  "lessons": [],
+  "tags": [
+    "شناسایی الگو",
+    "آمار"
+  ]
 }

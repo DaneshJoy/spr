@@ -6,6 +6,7 @@ const I18N = {
     lessonsTitle: 'جلسه‌ها',
     lessonsEmpty: 'هنوز جلسه‌ای منتشر نشده است.',
     lessonsCount: '{n} جلسه',
+    sessionLabel: 'جلسه {n}',
     error: 'دادهٔ دوره بارگذاری نشد.',
     footer: '© ۱۴۰۵ سعید محققی',
     themeLabel: 'تغییر پوسته',
@@ -18,6 +19,7 @@ const I18N = {
     lessonsTitle: 'Lessons',
     lessonsEmpty: 'No lessons published yet.',
     lessonsCount: '{n} lessons',
+    sessionLabel: 'Lesson {n}',
     error: 'Course data failed to load.',
     footer: '© 2026 Saeed Mohagheghi',
     themeLabel: 'Toggle theme',
@@ -81,11 +83,49 @@ function renderCourse() {
 
   const list = $('#lessons');
   list.innerHTML = '';
-  // shortcut: lesson links arrive with the Stage 2 lesson compiler
+  // Prototype card preview only: lessons are not compiled or linked yet (Stage 2 compiler).
+  let index = 0;
   for (const lesson of lessons) {
-    const item = document.createElement('li');
-    item.textContent = lesson.title ? (lesson.title[state.lang] || lesson.title.fa) : '';
-    list.appendChild(item);
+    index += 1;
+    const card = document.createElement('li');
+    card.className = 'session';
+
+    const sheet = document.createElement('div');
+    sheet.className = 'card';
+
+    const head = document.createElement('div');
+    head.className = 'head';
+
+    const numBadge = document.createElement('div');
+    numBadge.className = 'num';
+    numBadge.setAttribute('role', 'img');
+    numBadge.setAttribute('aria-label', t('sessionLabel', { n: num(index, state.lang) }));
+    const digit = document.createElement('b');
+    digit.textContent = num(index, state.lang);
+    numBadge.appendChild(digit);
+    head.appendChild(numBadge);
+
+    const heading = document.createElement('h3');
+    heading.className = 'title';
+    heading.textContent = lesson.title ? (lesson.title[state.lang] || lesson.title.fa) : '';
+    head.appendChild(heading);
+
+    const line = document.createElement('hr');
+    line.className = 'line';
+    line.setAttribute('aria-hidden', 'true');
+
+    sheet.appendChild(head);
+    sheet.appendChild(line);
+
+    const summary = lesson.summary ? (lesson.summary[state.lang] || lesson.summary.fa) : '';
+    if (summary) {
+      const desc = document.createElement('p');
+      desc.className = 'desc';
+      desc.textContent = summary;
+      sheet.appendChild(desc);
+    }
+    card.appendChild(sheet);
+    list.appendChild(card);
   }
 }
 
