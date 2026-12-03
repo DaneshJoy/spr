@@ -1,0 +1,19 @@
+{
+  "name": "spr",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vitepress dev",
+    "build": "npm run check:html && vitepress build",
+    "preview": "vitepress preview",
+    "check:html": "node scripts/check-html-lessons.mjs"
+  },
+  "devDependencies": {
+    "@mdit/plugin-katex": "0.25.2",
+    "katex": "0.16.47",
+    "parse5": "8.1.1",
+    "postcss": "8.5.34",
+    "postcss-rtlcss": "6.1.0",
+    "vitepress": "1.6.4"
+  }
+}

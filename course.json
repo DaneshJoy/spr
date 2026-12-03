@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "id": "spr",
   "title": {
-    "fa": "شناسایی آماری الگو",
+    "fa": "پردازش آماری الگو",
     "en": "Statistical Pattern Recognition"
   },
   "summary": {
-    "fa": "خلاصه دوره — تکمیل شود",
-    "en": "Course summary — to be completed"
+    "fa": "آموزش پردازش آماری الگو از احتمال بیزی تا طبقه‌بندی آماری.",
+    "en": "A statistical pattern recognition course from Bayesian probability to statistical classification."
   },
   "centers": [
     "shahed"
@@ -15,9 +15,152 @@
   "cover": "",
   "status": "published",
   "defaultLocale": "fa",
-  "lessons": [],
+  "lessons": [
+    {
+      "id": "01-bayesian-foundations",
+      "title": {
+        "fa": "مبانی استدلال بیزی: پیشین، درست‌نمایی و پسین",
+        "en": "Bayesian Foundations: Prior, Likelihood, Posterior"
+      },
+      "summary": {
+        "fa": "از یک مسئلهٔ واقعی شروع کن و ببین چطور داده و فرض اولیه، عدم‌قطعیت را به‌روزرسانی می‌کنند.",
+        "en": "Start from a real problem and see how data and an initial assumption update uncertainty."
+      },
+      "file": "lessons/01-bayesian-foundations.md",
+      "format": "html",
+      "htmlMode": "fragment"
+    },
+    {
+      "id": "02-ml-map-estimation",
+      "title": {
+        "fa": "تخمین ML و MAP؛ انتخاب پارامتر از داده",
+        "en": "Maximum Likelihood and MAP Estimation: Choosing Parameters from Data"
+      },
+      "summary": {
+        "fa": "از مشتق لگاریتم درست‌نمایی تا اثر پیشین روی مد پسین؛ با مثال سکه و کنترل تعاملی.",
+        "en": "From the log-likelihood derivative to the effect of the prior on the posterior mode, with a coin example and an interactive control."
+      },
+      "file": "lessons/02-ml-map-estimation.md",
+      "format": "html",
+      "htmlMode": "fragment"
+    },
+    {
+      "id": "03-conditional-bayes-networks",
+      "title": {
+        "fa": "قانون بیز، نرخ پایه و شبکه‌های بیزی",
+        "en": "Bayes' Rule, Base Rates, and Bayesian Networks"
+      },
+      "summary": {
+        "fa": "یک نتیجهٔ آزمایش را با نرخ پایه تفسیر کن و سپس وابستگی چند متغیر را در شبکهٔ بیزی ببین.",
+        "en": "Interpret a test result with the base rate, then see how several variables depend on each other in a Bayesian network."
+      },
+      "file": "lessons/03-conditional-bayes-networks.md",
+      "format": "html",
+      "htmlMode": "fragment"
+    },
+    {
+      "id": "04-bayesian-decision-costs",
+      "title": {
+        "fa": "تصمیم‌گیری بیزی: چرا هزینهٔ خطا آستانه را تغییر می‌دهد؟",
+        "en": "Bayesian Decision Making: Why Error Costs Move the Threshold"
+      },
+      "summary": {
+        "fa": "احتمال پسین به‌تنهایی تصمیم نیست؛ ریسک عمل‌ها را حساب کن و آستانهٔ مناسب را بر اساس هزینه‌ها به دست آور.",
+        "en": "The posterior alone is not a decision; compute the risk of each action and derive the right threshold from the costs."
+      },
+      "file": "lessons/04-bayesian-decision-costs.md",
+      "format": "html",
+      "htmlMode": "fragment"
+    },
+    {
+      "id": "05-hypothesis-testing-pvalue",
+      "title": {
+        "fa": "آزمون فرض، خطاهای نوع اول و دوم و p-value",
+        "en": "Hypothesis Testing, Type I and Type II Errors, and p-value"
+      },
+      "summary": {
+        "fa": "معنی‌داری آماری را با آزمون آلودگی بفهم؛ خطاها، توان آزمون و p-value را با هم اشتباه نگیر.",
+        "en": "Understand statistical significance through a contamination test; do not confuse errors, test power, and p-value."
+      },
+      "file": "lessons/05-hypothesis-testing-pvalue.md",
+      "format": "html",
+      "htmlMode": "fragment"
+    },
+    {
+      "id": "06-threshold-roc",
+      "title": {
+        "fa": "آستانهٔ تصمیم و منحنی ROC",
+        "en": "Decision Threshold and the ROC Curve"
+      },
+      "summary": {
+        "fa": "با حرکت دادن آستانه، مبادلهٔ حساسیت و مثبت کاذب را ببین و یاد بگیر نقطهٔ مناسب را با توجه به کاربرد انتخاب کنی.",
+        "en": "Move the threshold to see the sensitivity/false-positive trade-off, and learn to choose the operating point that fits the application."
+      },
+      "file": "lessons/06-threshold-roc.md",
+      "format": "html",
+      "htmlMode": "fragment"
+    },
+    {
+      "id": "07-gaussian-covariance",
+      "title": {
+        "fa": "توزیع گاوسی و هندسهٔ کوواریانس",
+        "en": "Gaussian Distribution and the Geometry of Covariance"
+      },
+      "summary": {
+        "fa": "از منحنی زنگوله‌ای تا بیضی هم‌چگالی؛ میانگین، واریانس و کوواریانس را به شکل هندسی داده وصل کن.",
+        "en": "From the bell curve to iso-density ellipses; connect the mean, variance, and covariance to the geometry of the data."
+      },
+      "file": "lessons/07-gaussian-covariance.md",
+      "format": "html",
+      "htmlMode": "fragment"
+    },
+    {
+      "id": "08-mahalanobis-distance",
+      "title": {
+        "fa": "فاصلهٔ ماهالانوبیس؛ فاصله با در نظر گرفتن شکل داده",
+        "en": "Mahalanobis Distance: Distance That Respects Data Shape"
+      },
+      "summary": {
+        "fa": "فاصلهٔ آماری را از فاصلهٔ خام جدا کن و ببین کوواریانس چگونه غیرعادی بودن یک نمونه را تغییر می‌دهد.",
+        "en": "Separate statistical distance from raw distance, and see how covariance changes how unusual a sample is."
+      },
+      "file": "lessons/08-mahalanobis-distance.md",
+      "format": "html",
+      "htmlMode": "fragment"
+    },
+    {
+      "id": "09-generative-classifiers",
+      "title": {
+        "fa": "طبقه‌بندهای مولد گاوسی، LDA و QDA",
+        "en": "Gaussian Generative Classifiers, LDA, and QDA"
+      },
+      "summary": {
+        "fa": "از توزیع کلاس‌شرطی تا برچسب؛ فرض‌های کوواریانس را مقایسه کن و ارزیابی بدون نشت داده را یاد بگیر.",
+        "en": "From class-conditional distributions to labels; compare covariance assumptions and learn leakage-free evaluation."
+      },
+      "file": "lessons/09-generative-classifiers.md",
+      "format": "html",
+      "htmlMode": "fragment"
+    },
+    {
+      "id": "10-course-project-review",
+      "title": {
+        "fa": "از نظریه تا کاربرد: مینی‌پروژه و مرور",
+        "en": "From Theory to Practice: Mini-Project and Review"
+      },
+      "summary": {
+        "fa": "تمام مسیر را در یک گردش‌کار ببند: مدل‌سازی، تصمیم، ارزیابی و گزارش محدودیت‌ها.",
+        "en": "Close the whole path in one workflow: modeling, decision, evaluation, and reporting limitations."
+      },
+      "file": "lessons/10-course-project-review.md",
+      "format": "html",
+      "htmlMode": "fragment"
+    }
+  ],
   "tags": [
-    "شناسایی الگو",
-    "آمار"
+    "پردازش آماری الگو",
+    "آمار",
+    "یادگیری ماشین",
+    "طبقه‌بندی"
   ]
 }

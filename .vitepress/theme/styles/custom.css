@@ -1,0 +1,148 @@
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('../../../assets/fonts/Vazirmatn.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --vp-font-family-base: 'Vazirmatn', system-ui, sans-serif;
+  --vp-font-family-mono: ui-monospace, 'Courier New', Consolas, monospace;
+  --vp-c-brand-1: #087f8c;
+  --vp-c-brand-2: #087f8c;
+  --vp-c-brand-3: #087f8c;
+  --vp-c-brand-soft: rgba(8, 127, 140, 0.14);
+}
+
+.dark {
+  --vp-c-brand-1: #55d2d0;
+  --vp-c-brand-2: #55d2d0;
+  --vp-c-brand-3: #55d2d0;
+  --vp-c-brand-soft: rgba(85, 210, 208, 0.16);
+}
+
+/*rtl:begin:ignore*/
+pre,
+code,
+.katex {
+  direction: ltr;
+}
+
+pre {
+  text-align: left;
+}
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+/*rtl:end:ignore*/
+
+bdi {
+  unicode-bidi: isolate;
+}
+
+.html-lesson {
+  overflow-wrap: anywhere;
+}
+
+.html-lesson table {
+  display: block;
+  overflow-x: auto;
+}
+
+.html-lesson-missing {
+  padding: 1rem;
+  border: 1px solid var(--vp-c-danger-1);
+  border-radius: 0.5rem;
+}
+
+/* Collapsible desktop sidebar. In RTL the lesson sidebar sits on the right.
+   Written physical + dir-aware on purpose: postcss-rtlcss must not rewrite it. */
+/*rtl:begin:ignore*/
+.sidebar-toggle-in,
+.sidebar-toggle-edge {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--vp-c-divider);
+  background-color: transparent;
+  color: var(--vp-c-text-2);
+  font: inherit;
+  cursor: pointer;
+  transition: color 0.25s, border-color 0.25s, background-color 0.25s;
+}
+
+.sidebar-toggle-in svg,
+.sidebar-toggle-edge svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.25s ease;
+}
+
+.sidebar-toggle-in:hover,
+.sidebar-toggle-edge:hover {
+  color: var(--vp-c-brand-1);
+  border-color: var(--vp-c-brand-1);
+}
+
+.sidebar-toggle-in:focus-visible,
+.sidebar-toggle-edge:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 2px;
+}
+
+.sidebar-toggle-in {
+  inline-size: 100%;
+  margin-block-end: 1rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.sidebar-toggle-edge {
+  position: fixed;
+  top: 45vh;
+  z-index: 90;
+  inline-size: 1.75rem;
+  block-size: 3rem;
+  justify-content: center;
+  padding: 0;
+  border-radius: 0.5rem;
+  background-color: var(--vp-c-bg-alt);
+  box-shadow: var(--vp-shadow-1);
+}
+
+html[dir='rtl'] .sidebar-toggle-edge { right: 0; }
+html[dir='ltr'] .sidebar-toggle-edge { left: 0; }
+
+/* Point the arrow toward where the sidebar moves. */
+html[dir='ltr'] .sidebar-toggle-in svg,
+html[dir='rtl'] .sidebar-toggle-edge svg { transform: rotate(180deg); }
+
+@media (min-width: 960px) {
+  .sidebar-toggle-in { display: flex; }
+  html.sidebar-collapsed .sidebar-toggle-in { display: none; }
+  html.sidebar-collapsed .sidebar-toggle-edge { display: flex; }
+
+  html.sidebar-collapsed .VPSidebar {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateX(100%);
+    pointer-events: none;
+  }
+
+  html[dir='ltr'].sidebar-collapsed .VPSidebar { transform: translateX(-100%); }
+
+  html.sidebar-collapsed .VPContent.has-sidebar {
+    padding-right: 0;
+    padding-left: 0;
+  }
+}
+/*rtl:end:ignore*/

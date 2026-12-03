@@ -20,8 +20,9 @@ Base Path: `/courses/spr/` — مرکز: `shahed`
 
 ## CSS و JavaScript
 
-- CSS جلسه Scoped یا Namespace‌شده؛ Selector سراسری بدون استثنای مستند ممنوع.
-- JS جلسه فقط `mount(root, context)` و `unmount(root, context)`؛ آزادسازی Listener، Timer و Observer.
+- CSS جلسه Scoped یا Namespace‌شده؛ Selector سراسری بدون استثنای مستند ممنوع. همهٔ قواعد منبع زیر `.l-lesson` در `.vitepress/theme/styles/lesson.css` قرار گرفته‌اند.
+- Script هر جلسه در `src/lessons/<id>.js` است. منبع‌ها IIFE مستقل‌اند و در Build توسط Plugin `lesson-mount-wrapper` به `mount(root)` تبدیل می‌شوند؛ `document` داخل آن‌ها به Root جلسه محدود و Listenerهای سطح Document ردیابی و در Unmount آزاد می‌شوند.
+- Runtime مشترک تب‌ها و پاسخ‌های `[data-reveal]` در `.vitepress/theme/lesson-runtime.ts` است.
 - دسترسی DOM محدود به Root همان Lesson؛ وابستگی ضروری محلی و Bundle‌شدنی.
 
 ## نمایش
@@ -35,10 +36,16 @@ Base Path: `/courses/spr/` — مرکز: `shahed`
 - بازنویسی یا حذف محتوای آموزشی بدون درخواست کاربر.
 - Hardcode نام یا ID مرکز.
 
+## Build و بررسی
+
+- `npm run check:html`: Sanitizer (parse5، allowlist) و قرارداد «دقیقاً یک `div.l-lesson` در سطح بالا» و کامپایل شدن همهٔ فرمول‌ها را می‌آزماید.
+- `npm run build`: `check:html` سپس `vitepress build`؛ فرمول شکسته باید Build را بشکند.
+- ورودی HTML جلسه `format: "html"` و `htmlMode: "fragment"` دارد؛ Source خام در `docs/lessons/html/<id>.html` و Entry در `docs/lessons/<id>.md` است.
+
 ## وضعیت
 
-Scaffold. `course.json` با `status: "published"` و `lessons: []`. صفحهٔ فرود موقت (Stage 1a) در ریشهٔ مخزن است؛ محتوا، Build و Theme در Stage 1/2.
+Stage 1/2 فعال است: ده جلسهٔ HTML از منبع Desktop وارد شده‌اند، Sanitizer/KaTeX و CSS/JS جلسه‌ها در Build کار می‌کنند، `check:html` و `build` سبز هستند. Shell حالت ارائه پورت نشده است (VitePress دکمهٔ ارائه ندارد)؛ اعلان «حالت ارائه» داخل جلسه‌ها بدون دکمه می‌ماند.
 
-## Prototype صفحه دوره
+## صفحهٔ فرود موقت
 
-`index.html` + `assets/` یک صفحهٔ فرود موقت (بدون Build) برای تست محلی مسیر `/courses/<id>/` است؛ داده از `course.json` خوانده می‌شود. در Stage 2 با خروجی Build جایگزین می‌شود.
+`index.html` + `assets/` یک صفحهٔ فرود بدون Build برای تست مسیر `/courses/<id>/` است؛ داده از `course.json` خوانده می‌شود. این پروتوتایپ حذف نشده و جایگزین خروجی Build نیست؛ مسیرهای واقعی جلسه‌ها زیر `/courses/spr/lessons/` با VitePress ساخته می‌شوند.
