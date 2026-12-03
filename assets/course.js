@@ -40,6 +40,11 @@ const num = (n, lang) => (lang === 'fa'
   ? String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d])
   : String(n));
 
+// Manifest files are relative to the docs source root; the built route swaps .md for .html.
+const lessonHref = (lesson) => (typeof lesson.file === 'string' && lesson.file
+  ? lesson.file.replace(/\.md$/, '.html')
+  : '');
+
 function t(key, vars) {
   let text = (I18N[state.lang] || I18N.fa)[key] ?? key;
   if (vars) {
@@ -83,15 +88,16 @@ function renderCourse() {
 
   const list = $('#lessons');
   list.innerHTML = '';
-  // Prototype card preview only: lessons are not compiled or linked yet (Stage 2 compiler).
   let index = 0;
   for (const lesson of lessons) {
     index += 1;
     const card = document.createElement('li');
     card.className = 'session';
 
-    const sheet = document.createElement('div');
+    const href = lessonHref(lesson);
+    const sheet = document.createElement(href ? 'a' : 'div');
     sheet.className = 'card';
+    if (href) sheet.setAttribute('href', href);
 
     const head = document.createElement('div');
     head.className = 'head';
