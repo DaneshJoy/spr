@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import { useData } from 'vitepress'
 
-const { localeIndex } = useData()
+const { localeIndex, isDark } = useData()
 const label = computed(() => (localeIndex.value === 'en' ? 'Toggle theme' : 'تغییر پوسته'))
 
 function toggle() {
@@ -10,6 +10,7 @@ function toggle() {
   const next = root.classList.contains('dark') ? 'light' : 'dark'
   root.classList.toggle('dark', next === 'dark')
   root.dataset.theme = next
+  isDark.value = next === 'dark'
   try {
     localStorage.setItem('theme', next)
   } catch {
