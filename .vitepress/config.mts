@@ -25,8 +25,10 @@ export default defineConfig({
   base,
   srcDir: 'docs',
   cleanUrls: false,
-  // Apply the stored sidebar state before first paint.
+  appearance: false,
+  // Apply the stored theme and sidebar state before first paint.
   head: [
+    ['script', {}, "try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';var r=document.documentElement;r.dataset.theme=t;if(t==='dark')r.classList.add('dark')}catch(e){}"],
     ['script', {}, "try{if(localStorage.getItem('vp-sidebar-collapsed')==='1')document.documentElement.classList.add('sidebar-collapsed')}catch(e){}"]
   ],
   markdown: {
