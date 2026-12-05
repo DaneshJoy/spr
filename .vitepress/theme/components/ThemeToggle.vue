@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onMounted } from 'vue'
 import { useData } from 'vitepress'
 
 const { localeIndex, isDark } = useData()
@@ -17,6 +17,10 @@ function toggle() {
     /* private mode */
   }
 }
+
+onMounted(() => {
+  isDark.value = document.documentElement.classList.contains('dark')
+})
 </script>
 
 <template>
