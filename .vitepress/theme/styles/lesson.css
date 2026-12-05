@@ -7,7 +7,7 @@
   --muted: #5a6a7a;
   --line: #d1d9e8;
   --a: #2f6fe0;
-  --b: #3267b2;
+  --b: #00a67e;
   --warn: #b76e00;
   --bad: #b42335;
   --shadow: 0 12px 32px #12304412;
@@ -20,7 +20,7 @@
   --muted: #8b949e;
   --line: #30363d;
   --a: #4f9cf9;
-  --b: #8db9ff;
+  --b: #00d9a6;
   --warn: #ffca75;
   --bad: #ff8c9a;
   --shadow: 0 12px 32px #0004;
@@ -430,4 +430,9 @@
   .l-lesson .notice { display: none !important; }
   .l-lesson section { box-shadow: none; break-inside: avoid; }
   .l-lesson .study-note { break-inside: avoid; }
+}
+
+html.dark .l-lesson .tab[aria-selected='true'],
+html.dark .l-lesson .num {
+  color: #08111f;
 }
