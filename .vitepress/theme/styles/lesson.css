@@ -1,12 +1,12 @@
 /* SPR lesson content, ported from the original assets/css/style.css and scoped
    under .l-lesson. Chart scripts read these variables from documentElement. */
 :root {
-  --soft: #edf5f7;
+  --soft: #eef2f6;
   --card: #ffffff;
-  --text: #172b3a;
-  --muted: #536b7a;
-  --line: #d8e3ea;
-  --a: #087f8c;
+  --text: #1a1a2e;
+  --muted: #5a6a7a;
+  --line: #d1d9e8;
+  --a: #2f6fe0;
   --b: #3267b2;
   --warn: #b76e00;
   --bad: #b42335;
@@ -14,12 +14,12 @@
 }
 
 .dark {
-  --soft: #1a303c;
-  --card: #14232e;
-  --text: #edf5f8;
-  --muted: #b1c5d0;
-  --line: #2c4654;
-  --a: #55d2d0;
+  --soft: #161b22;
+  --card: #1c2333;
+  --text: #e6edf3;
+  --muted: #8b949e;
+  --line: #30363d;
+  --a: #4f9cf9;
   --b: #8db9ff;
   --warn: #ffca75;
   --bad: #ff8c9a;
