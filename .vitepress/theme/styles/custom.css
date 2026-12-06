@@ -258,6 +258,29 @@ html[data-theme="dark"] .icon-sun { display: none; }
   .nav-toggles { margin-inline-start: 0.5rem; }
 }
 
+/* VitePress always renders a mobile hamburger, but these pages configure no
+   nav menu and the theme/language toggles already sit in the navbar, so it
+   would only open an empty (or duplicate language) screen. */
+@media (max-width: 767px) {
+  .VPNavBarHamburger { display: none !important; }
+
+  /* The full course title otherwise pushes the navbar past the viewport;
+     VitePress pins the title with flex-shrink: 0. */
+  .VPNavBar .container > .title,
+  .VPNavBarTitle,
+  .VPNavBarTitle .title,
+  .VPNavBarTitle .title > span { min-width: 0; }
+
+  .VPNavBar .container > .title { flex-shrink: 1; }
+
+  .VPNavBarTitle .title,
+  .VPNavBarTitle .title > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
 /* Gentle grid backdrop, matching the website hero (.hero-grid): same line
    colour, 54px rhythm and horizontal fade, fixed behind the page content. */
 body { isolation: isolate; }
