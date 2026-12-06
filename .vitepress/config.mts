@@ -29,7 +29,10 @@ export default defineConfig({
   // Apply the stored theme and sidebar state before first paint.
   head: [
     ['script', {}, "try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';var r=document.documentElement;r.dataset.theme=t;if(t==='dark')r.classList.add('dark')}catch(e){}"],
-    ['script', {}, "try{if(localStorage.getItem('vp-sidebar-collapsed')==='1')document.documentElement.classList.add('sidebar-collapsed')}catch(e){}"]
+    ['script', {}, "try{if(localStorage.getItem('vp-sidebar-collapsed')==='1')document.documentElement.classList.add('sidebar-collapsed')}catch(e){}"],
+    // The course root is the static card landing (outside VitePress), so the nav
+    // title must do a full navigation instead of routing to the VitePress index.
+    ['script', {}, "document.addEventListener('click',function(e){if(e.button!==0||e.ctrlKey||e.shiftKey||e.altKey||e.metaKey)return;var a=e.target instanceof Element&&e.target.closest('.VPNavBarTitle a');if(!a||new URL(a.href,location.href).origin!==location.origin)return;e.preventDefault();location.assign(a.href)},true)"]
   ],
   markdown: {
     lineNumbers: true,

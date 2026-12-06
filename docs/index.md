@@ -1,5 +1,7 @@
 ---
 title: "پردازش آماری الگو"
+outline: false
+aside: false
 ---
 
 # پردازش آماری الگو
