@@ -257,3 +257,21 @@ html[data-theme="dark"] .icon-sun { display: none; }
 @media (max-width: 767px) {
   .nav-toggles { margin-inline-start: 0.5rem; }
 }
+
+/* Gentle grid backdrop, matching the website hero (.hero-grid): same line
+   colour, 54px rhythm and horizontal fade, fixed behind the page content. */
+body { isolation: isolate; }
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .22;
+  background-image:
+    linear-gradient(var(--vp-c-divider) 1px, transparent 1px),
+    linear-gradient(90deg, var(--vp-c-divider) 1px, transparent 1px);
+  background-size: 54px 54px;
+  mask-image: linear-gradient(90deg, transparent, black 55%, black);
+}
