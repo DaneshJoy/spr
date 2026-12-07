@@ -216,6 +216,13 @@ html[dir='rtl'] .sidebar-toggle-edge svg { transform: rotate(180deg); }
     padding-right: 0;
     padding-left: 0;
   }
+
+  /* VitePress keeps .VPNavBar .title transparent so the fixed sidebar shows
+     through it. With the sidebar collapsed the content spans the full width
+     and scrolls underneath that area, so the nav paints its own background. */
+  html.sidebar-collapsed .VPNavBar.has-sidebar {
+    background-color: var(--vp-nav-bg-color);
+  }
 }
 /*rtl:end:ignore*/
 
