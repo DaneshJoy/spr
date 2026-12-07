@@ -1,14 +1,35 @@
-// Shared study-mode behaviour for SPR lesson fragments: tab switching and
-// answer reveal. Scoped to the lesson root; no global state.
+// Shared study-mode behaviour for SPR lesson fragments: tab switching, bottom
+// tab navigation and answer reveal. Scoped to the lesson root; no global state.
 export function mountLessonRuntime(root: HTMLElement): () => void {
   const tabs = () => Array.from(root.querySelectorAll<HTMLButtonElement>('.tab'))
   const panels = () => Array.from(root.querySelectorAll<HTMLElement>('.panel'))
+
+  let prevButton: HTMLButtonElement | null = null
+  let nextButton: HTMLButtonElement | null = null
+  let nav: HTMLElement | null = null
+
+  function syncNav() {
+    const list = tabs()
+    const index = list.findIndex((tab) => tab.getAttribute('aria-selected') === 'true')
+    if (prevButton) prevButton.disabled = index <= 0
+    if (nextButton) nextButton.disabled = index < 0 || index >= list.length - 1
+  }
 
   function activate(tab: HTMLButtonElement) {
     for (const item of tabs()) item.setAttribute('aria-selected', String(item === tab))
     const target = tab.getAttribute('aria-controls')
     for (const panel of panels()) panel.classList.toggle('active', panel.id === target)
+    syncNav()
     document.dispatchEvent(new Event('tabchange'))
+  }
+
+  function step(delta: number) {
+    const list = tabs()
+    const index = list.findIndex((tab) => tab.getAttribute('aria-selected') === 'true')
+    const target = list[index + delta]
+    if (!target) return
+    activate(target)
+    root.querySelector('.tabs')?.scrollIntoView({ block: 'start' })
   }
 
   function onClick(event: Event) {
@@ -45,8 +66,29 @@ export function mountLessonRuntime(root: HTMLElement): () => void {
   root.addEventListener('click', onClick)
   root.addEventListener('keydown', onKeydown)
 
+  const lesson = root.querySelector('.l-lesson')
+  if (lesson && tabs().length > 1) {
+    const button = (label: string, delta: number) => {
+      const item = document.createElement('button')
+      item.type = 'button'
+      item.className = 'btn'
+      item.textContent = label
+      item.addEventListener('click', () => step(delta))
+      return item
+    }
+    nav = document.createElement('nav')
+    nav.className = 'tabnav'
+    nav.setAttribute('aria-label', 'پیمایش بخش‌های درس')
+    prevButton = button('بخش قبلی', -1)
+    nextButton = button('بخش بعدی', 1)
+    nav.append(prevButton, nextButton)
+    lesson.append(nav)
+    syncNav()
+  }
+
   return () => {
     root.removeEventListener('click', onClick)
     root.removeEventListener('keydown', onKeydown)
+    nav?.remove()
   }
 }

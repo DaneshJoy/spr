@@ -29,17 +29,17 @@
 <div class="card">
 <h3>۱. نرخ پایه (Base Rate)</h3>
 <p>قبل از هر آزمونی، چقدر این بیماری در جمعیت شایع است؟ این همان «حدس اولیه» درس ۱ است: بیماری در ۱ نفر از هر ۱۰۰۰ نفر هست.</p>
-<div class="metric">1/1000</div>
+<div class="metric">\(1/1000\)</div>
 </div>
 <div class="card">
 <h3>۲. حساسیت (Sensitivity)</h3>
 <p>اگر فرد واقعاً بیمار باشد، چقدر احتمال دارد آزمونش مثبت شود؟ حساسیت ۹۵٪ یعنی آزمون تقریباً هیچ بیماری را از دست نمی‌دهد.</p>
-<div class="metric">95%</div>
+<div class="metric">\(95\%\)</div>
 </div>
 <div class="card">
 <h3>۳. نرخ مثبت کاذب (False Positive Rate)</h3>
 <p>اگر فرد سالم باشد، چقدر احتمال دارد به‌اشتباه مثبت شود؟ فقط ۲٪ به نظر کم می‌آید؛ اما صبر کن ببین چه کوهی می‌سازد.</p>
-<div class="metric">2%</div>
+<div class="metric">\(2\%\)</div>
 </div>
 </div>
 <div class="step">
@@ -71,7 +71,7 @@
 <p>
 <strong>چرا این مثال مهم است؟</strong> چون الگویش همه‌جاست: فیلتر اسپم (نرخ پایه: چند درصد ایمیل‌ها اسپم‌اند؟)، تشخیص خطای سنسور، و حتی پرسش «آیا این الگو در دادهٔ تست واقعاً معنادار است؟». در همهٔ این‌ها باید بپرسی: «قبل از دیدن این شاهد، چه می‌دانستم؟» همان پیشین، و «اگر فرض درست باشد، دیدن این شاهد چقدر محتمل بود؟» همان درست‌نمایی (Likelihood).</p>
 <p>
-<strong>شهود دقیق‌تر:</strong> مخرج قانون بیز، احتمال کلِ دیدن نتیجهٔ مثبت است: هم از راه بیماران (۰٫۹۵×۰٫۰۰۱) و هم از راه سالم‌ها (۰٫۰۲×۰٫۹۹۹). چون سهم سالم‌ها در مخرج غول است، پسین کوچک می‌ماند. هرگاه حساسیت و اختصاصیت را به‌تنهایی «قدرت آزمون» خواندی، یادت بیاید که قدرت واقعی آزمون به نرخ پایه هم بسته است.</p>
+<strong>شهود دقیق‌تر:</strong> مخرج قانون بیز، احتمال کلِ دیدن نتیجهٔ مثبت است: هم از راه بیماران (\(0.95\times 0.001\)) و هم از راه سالم‌ها (\(0.02\times 0.999\)). چون سهم سالم‌ها در مخرج غول است، پسین کوچک می‌ماند. هرگاه حساسیت و اختصاصیت را به‌تنهایی «قدرت آزمون» خواندی، یادت بیاید که قدرت واقعی آزمون به نرخ پایه هم بسته است.</p>
 <p>
 <strong>ترمینولوژی:</strong> نرخ پایه (Base Rate)، پیشین (Prior)، درست‌نمایی (Likelihood)، پسین (Posterior)، حساسیت (Sensitivity)، نرخ مثبت کاذب (False Positive Rate)، پارادوکس نرخ پایه (Base Rate Fallacy)، استدلال عقب‌رو (Backward Reasoning).</p>
 </div>
@@ -84,14 +84,14 @@
 <div class="formula">\[P(D\mid T^+)=\frac{P(T^+\mid D)\,P(D)}{P(T^+)}\]</div>
 <div class="formula">\[P(T^+)=P(T^+\mid D)\,P(D)+P(T^+\mid \neg D)\,P(\neg D)\]</div>
 <p>حالا خودت امتحان کن: لغزنده‌ها را جابه‌جا کن و ببین پسین چقدر به نرخ پایه حساس است.</p>
-<div class="row"><label for="b-prev">شیوع بیماری (P(D))</label><b id="b-prevv">1%</b></div>
+<div class="row"><label for="b-prev">شیوع بیماری (\(P(D)\))</label><b id="b-prevv">1%</b></div>
 <input class="range" id="b-prev" min="0.1" max="50" step="0.1" value="1" type="range">
-<div class="row"><label for="b-sens">حساسیت آزمون (P(T⁺|D))</label><b id="b-sensv">90%</b></div>
+<div class="row"><label for="b-sens">حساسیت آزمون (\(P(T^+\mid D)\))</label><b id="b-sensv">90%</b></div>
 <input class="range" id="b-sens" min="50" max="100" step="1" value="90" type="range">
-<div class="row"><label for="b-fpr">نرخ مثبت کاذب (P(T⁺|¬D))</label><b id="b-fprv">5%</b></div>
+<div class="row"><label for="b-fpr">نرخ مثبت کاذب (\(P(T^+\mid\neg D)\))</label><b id="b-fprv">5%</b></div>
 <input class="range" id="b-fpr" min="0.1" max="30" step="0.1" value="5" type="range">
 <div class="grid3">
-<div class="card"><p>P(D|T⁺) — پسین</p><div class="metric" id="b-post">15.38%</div></div>
+<div class="card"><p>\(P(D\mid T^+)\) — پسین</p><div class="metric" id="b-post">15.38%</div></div>
 <div class="card"><p>صورت (مثبت واقعی)</p><div class="metric" id="b-num">0.0090</div></div>
 <div class="card"><p>مخرج (کل مثبت‌ها)</p><div class="metric" id="b-den">0.0585</div></div>
 </div>
@@ -136,19 +136,19 @@
 <p>هر گراف پیچیده‌ای از این سه بلوک ساخته شده است. برای هرکدام روی گرهٔ وسط (B) کلیک کن و ببین «مشاهده» چه می‌کند. قانون کلی که می‌گوید کدام مسیر با مشاهده قطع یا روشن می‌شود، <strong>d-جدایی (d-separation)</strong> نام دارد.</p>
 <div class="grid3">
 <div class="card">
-<h3>زنجیره (Chain): A→B→C</h3>
+<h3>زنجیره (Chain): \(A\to B\to C\)</h3>
 <p>A از راه B روی C اثر می‌گذارد. اما بعد از مشاهدهٔ B، اثر A روی C قطع می‌شود؛ چون همهٔ اطلاعات از مسیر B عبور می‌کند و B دیگر راز ندارد.</p>
 <svg id="t-chain" class="chart" viewBox="0 0 260 120" role="img" aria-label="مینی‌گراف زنجیره: A به B و B به C"></svg>
 <p id="tc-chain" class="tricap" aria-live="polite"></p>
 </div>
 <div class="card">
-<h3>شاخه (Fork): A←B→C</h3>
+<h3>شاخه (Fork): \(A\leftarrow B\to C\)</h3>
 <p>B علت مشترک هر دو است و همین A و C را وابسته می‌کند (مثل این‌که دیده‌شدن دو خبر مرتبط، به یک منبع مشترک برمی‌گردد). بعد از مشاهدهٔ B، علت مشترک حذف می‌شود و A و C مستقل می‌شوند.</p>
 <svg id="t-fork" class="chart" viewBox="0 0 260 120" role="img" aria-label="مینی‌گراف شاخه: B به A و B به C"></svg>
 <p id="tc-fork" class="tricap" aria-live="polite"></p>
 </div>
 <div class="card">
-<h3>صفحهٔ جمع‌کننده (Collider): A→B←C</h3>
+<h3>صفحهٔ جمع‌کننده (Collider): \(A\to B\leftarrow C\)</h3>
 <p>برخلاف انتظار، A و C بی‌ربط‌اند؛ اما بعد از مشاهدهٔ B وابسته می‌شوند! دو توضیح رقیب برای یک شاهد داریم: اگر یکی را ببینیم، شانس دیگری کمتر می‌شود. به این پدیده <strong>توجیه‌کنندهٔ ظاهری (Explaining Away)</strong> می‌گویند.</p>
 <svg id="t-coll" class="chart" viewBox="0 0 260 120" role="img" aria-label="مینی‌گراف صفحهٔ جمع‌کننده: A به B و C به B"></svg>
 <p id="tc-coll" class="tricap" aria-live="polite"></p>
@@ -252,8 +252,8 @@
 <thead>
 <tr>
 <th>پارامتر</th>
-<th>بیمار است D=1</th>
-<th>بیمار نیست D=0</th>
+<th>بیمار است \(D=1\)</th>
+<th>بیمار نیست \(D=0\)</th>
 </tr>
 </thead>
 <tbody>
@@ -498,17 +498,17 @@
 </tr>
 <tr>
 <td>زنجیره</td>
-<td>Chain (A→B→C)</td>
+<td>Chain (\(A\to B\to C\))</td>
 <td>ساختار علّی پشت‌سرهم؛ با مشاهدهٔ B، اثر A روی C قطع می‌شود.</td>
 </tr>
 <tr>
 <td>شاخه</td>
-<td>Fork (A←B→C)</td>
+<td>Fork (\(A\leftarrow B\to C\))</td>
 <td>یک علت مشترک با دو اثر؛ با مشاهدهٔ B، دو اثر مستقل می‌شوند.</td>
 </tr>
 <tr>
 <td>صفحهٔ جمع‌کننده</td>
-<td>Collider (A→B←C)</td>
+<td>Collider (\(A\to B\leftarrow C\))</td>
 <td>دو علتِ یک معلول واحد؛ با مشاهدهٔ B، علت‌ها وابسته می‌شوند.</td>
 </tr>
 <tr>

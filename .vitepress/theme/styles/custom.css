@@ -90,6 +90,16 @@ code,
   direction: ltr;
 }
 
+/* Without an isolate the bidi algorithm reorders the inline-block bases of an
+   inline formula inside the RTL paragraph; nowrap keeps the formula on one line. */
+.katex {
+  unicode-bidi: isolate;
+}
+
+.katex .katex-html {
+  white-space: nowrap;
+}
+
 pre {
   text-align: left;
 }

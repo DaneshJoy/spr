@@ -7,11 +7,14 @@ import course from '../course.json'
 
 const base = `/courses/${course.id}/`
 
+const faNum = (n: number) =>
+  String(n).replace(/\d/g, (digit) => '۰۱۲۳۴۵۶۷۸۹'[Number(digit)])
+
 const sidebar = [
   {
     text: 'جلسه‌ها',
-    items: course.lessons.map((lesson) => ({
-      text: lesson.title.fa,
+    items: course.lessons.map((lesson, index) => ({
+      text: `${faNum(index + 1)}. ${lesson.title.fa}`,
       link: '/' + lesson.file.replace(/\.md$/, '.html')
     }))
   }

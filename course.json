@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "id": "spr",
   "title": {
-    "fa": "پردازش آماری الگو",
+    "fa": "شناسایی آماری الگو",
     "en": "Statistical Pattern Recognition"
   },
   "summary": {
-    "fa": "آموزش پردازش آماری الگو از احتمال بیزی تا طبقه‌بندی آماری.",
+    "fa": "آموزش شناسایی آماری الگو از احتمال بیزی تا طبقه‌بندی آماری.",
     "en": "A statistical pattern recognition course from Bayesian probability to statistical classification."
   },
   "centers": [
@@ -158,7 +158,7 @@
     }
   ],
   "tags": [
-    "پردازش آماری الگو",
+    "شناسایی آماری الگو",
     "آمار",
     "یادگیری ماشین",
     "طبقه‌بندی"
