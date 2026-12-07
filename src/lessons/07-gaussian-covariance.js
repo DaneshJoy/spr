@@ -2,6 +2,7 @@
 (function(){
   var g=function(id){return document.getElementById(id)};
   var svg=g('l7-lab'),sx=g('l7-sx'),sy=g('l7-sy'),rho=g('l7-rho'),
+      sxV=g('l7-sx-v'),syV=g('l7-sy-v'),rhoV=g('l7-rho-v'),
       thEl=g('l7-theta'),r1El=g('l7-r1'),r2El=g('l7-r2'),expl=g('l7-expl');
   var W=640,H=320,CX=320,CY=160,K=22,NPTS=180;
   // deterministic sample: fixed-seed LCG -> Box-Muller, computed once so points never jump between updates
@@ -61,13 +62,6 @@
     s+=ell(1,A);
     s+='<line x1="'+(CX-6)+'" y1="'+CY+'" x2="'+(CX+6)+'" y2="'+CY+'" stroke="'+muted+'" stroke-width="1.5"/>';
     s+='<line x1="'+CX+'" y1="'+(CY-6)+'" x2="'+CX+'" y2="'+(CY+6)+'" stroke="'+muted+'" stroke-width="1.5"/>';
-    s+='<rect x="'+(W-166)+'" y="10" width="156" height="66" rx="10" fill="none" stroke="'+line+'"/>';
-    s+='<circle cx="'+(W-18)+'" cy="27" r="3" fill="'+B+'" opacity=".5"/>';
-    s+='<text x="'+(W-48)+'" y="31" direction="rtl" text-anchor="end" fill="'+muted+'" font-size="13">نمونه‌ها</text>';
-    s+='<line x1="'+(W-42)+'" y1="48" x2="'+(W-18)+'" y2="48" stroke="'+A+'" stroke-width="2.5"/>';
-    s+='<text x="'+(W-48)+'" y="52" direction="rtl" text-anchor="end" fill="'+muted+'" font-size="13">بیضی ۱σ</text>';
-    s+='<line x1="'+(W-42)+'" y1="66" x2="'+(W-18)+'" y2="66" stroke="'+B+'" stroke-width="2.5"/>';
-    s+='<text x="'+(W-48)+'" y="70" direction="rtl" text-anchor="end" fill="'+muted+'" font-size="13">بیضی ۲σ</text>';
     svg.innerHTML=s;
   };
   var upd=function(){
@@ -76,10 +70,13 @@
     thEl.textContent=deg.toFixed(1)+'°';
     r1El.textContent=Math.sqrt(e.l1).toFixed(2);
     r2El.textContent=Math.sqrt(e.l2).toFixed(2);
+    if(sxV)sxV.textContent=v.sx.toFixed(1);
+    if(syV)syV.textContent=v.sy.toFixed(1);
+    if(rhoV)rhoV.textContent=(v.r>0?'+':'')+v.r.toFixed(2);
     var r=v.r,txt;
     if(r===0)txt='با ρ=۰ کوواریانس صفر است: بیضی نمی‌چرخد و محورهای اصلی با محورهای مختصات هم‌راستا هستند؛ محور بزرگ در جهت واریانس بزرگ‌تر است.';
     else if(r>0)txt='ρ مثبت: دو ویژگی معمولاً با هم زیاد می‌شوند و بیضی رو به بالا می‌چرخد (شیب مثبت).'+(r>=0.9?' چون ρ نزدیک ۱ است، داده‌ها تقریباً روی یک خط قرار می‌گیرند و بیضی به‌شدت باریک و کشیده شده است.':'');
-    else txt='ρ سالب: رابطهٔ دو ویژگی معکوس است و بیضی رو به پایین می‌چرخد (شیب معکوس).'+(r<=-0.9?' چون |ρ| نزدیک ۱ است، داده‌ها تقریباً روی یک خط نزولی قرار می‌گیرند.':'');
+    else txt='ρ منفی: رابطهٔ دو ویژگی معکوس است و بیضی رو به پایین می‌چرخد (شیب منفی).'+(r<=-0.9?' چون |ρ| نزدیک ۱ است، داده‌ها تقریباً روی یک خط نزولی قرار می‌گیرند.':'');
     expl.textContent=txt+' زاویهٔ چرخش θ ≈ '+deg.toFixed(1)+' درجه است و نیم‌قطرهای بیضی √λ₊='+Math.sqrt(e.l1).toFixed(2)+' و √λ₋='+Math.sqrt(e.l2).toFixed(2)+' بر حسب σ هستند.';
     render();
   };

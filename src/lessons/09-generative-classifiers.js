@@ -1,9 +1,9 @@
 ;
 (function(){
   var g=function(id){return document.getElementById(id)};
-  var svg=g('l9-lab'),accEl=g('l9-acc'),expl=g('l9-expl'),bL=g('l9-lda'),bQ=g('l9-qda');
+  var svg=g('l9-lab'),accEl=g('l9-acc'),testEl=g('l9-test'),shapeEl=g('l9-shape'),expl=g('l9-expl'),bL=g('l9-lda'),bQ=g('l9-qda');
   if(!svg)return;
-  var VW=640,VH=440,ML=44,MR=16,MT=18,MB=40,PW=VW-ML-MR,PH=VH-MT-MB;
+  var VW=640,VH=420,ML=44,MR=16,MT=18,MB=40,PW=VW-ML-MR,PH=VH-MT-MB;
   var XMIN=-6,XMAX=6,YMIN=-4,YMAX=4,TAU=6.283185307179586;
   var px=function(x){return ML+(x-XMIN)/(XMAX-XMIN)*PW};
   var py=function(y){return MT+(YMAX-y)/(YMAX-YMIN)*PH};
@@ -14,22 +14,49 @@
     var u=rnd()||1e-12,v=rnd(),r=Math.sqrt(-2*Math.log(u)),t=TAU*v;
     return [r*Math.cos(t),r*Math.sin(t)];
   };
-  // covariance stored as [sxx,sxy,syy]
-  var muA=[-2.2,-1.2],muB=[2.2,1.2];
-  var sxA=1,syA=0.8,rA=0.15,sxB=2,syB=0.8,rB=0.55;
-  var covA=[sxA*sxA,rA*sxA*syA,syA*syA];
-  var covB=[sxB*sxB,rB*sxB*syB,syB*syB];
-  var covP=[(covA[0]+covB[0])/2,(covA[1]+covB[1])/2,(covA[2]+covB[2])/2];
-  var pts=[],i,z;
-  for(i=0;i<70;i++){z=gauss();pts.push({x:muA[0]+sxA*z[0],y:muA[1]+syA*(rA*z[0]+Math.sqrt(1-rA*rA)*z[1]),c:0});}
-  for(i=0;i<70;i++){z=gauss();pts.push({x:muB[0]+sxB*z[0],y:muB[1]+syB*(rB*z[0]+Math.sqrt(1-rB*rB)*z[1]),c:1});}
-  // quadratic discriminant (log-density + log-prior), equal priors ln(0.5) kept for completeness
+  // ground-truth generator only; the model never sees these numbers
+  var GEN=[
+    {mu:[-1.2,-0.7],sx:0.9,sy:0.7,r:0.05},
+    {mu:[0,0.2],sx:2.4,sy:1.9,r:0.15}
+  ];
+  var make=function(n,cls){
+    var out=[],i,z,row=GEN[cls],k=Math.sqrt(1-row.r*row.r);
+    for(i=0;i<n;i++){z=gauss();
+      out.push({x:row.mu[0]+row.sx*z[0],y:row.mu[1]+row.sy*(row.r*z[0]+k*z[1]),c:cls});}
+    return out;
+  };
+  var trainA=make(70,0),trainB=make(70,1),pts=trainA.concat(trainB);
+  // MLE fit: sample mean and 1/n covariance (matches the lesson text)
+  var fit=function(arr){
+    var n=arr.length,i,p,mx=0,my=0,a=0,b=0,d=0,dx,dy;
+    for(i=0;i<n;i++){mx+=arr[i].x;my+=arr[i].y}
+    mx/=n;my/=n;
+    for(i=0;i<n;i++){p=arr[i];dx=p.x-mx;dy=p.y-my;a+=dx*dx;b+=dx*dy;d+=dy*dy}
+    return {mu:[mx,my],cov:[a/n,b/n,d/n],n:n};
+  };
+  var fA=fit(trainA),fB=fit(trainB);
+  var covP=[
+    (fA.n*fA.cov[0]+fB.n*fB.cov[0])/(fA.n+fB.n),
+    (fA.n*fA.cov[1]+fB.n*fB.cov[1])/(fA.n+fB.n),
+    (fA.n*fA.cov[2]+fB.n*fB.cov[2])/(fA.n+fB.n)
+  ];
+  // held-out points from the same ground truth, separate seed, never used in fitting
+  seed=246813579;
+  var testPts=make(200,0).concat(make(200,1));
+  // quadratic discriminant: log-density + log-prior (equal priors -> ln 0.5)
   var quad=function(x,y,mu,c){
     var dx=x-mu[0],dy=y-mu[1],det=c[0]*c[2]-c[1]*c[1];
     return -0.5*Math.log(det)-0.5*(c[2]*dx*dx-2*c[1]*dx*dy+c[0]*dy*dy)/det+Math.log(0.5);
   };
   var disc=function(x,y,lda){
-    return lda?quad(x,y,muA,covP)-quad(x,y,muB,covP):quad(x,y,muA,covA)-quad(x,y,muB,covB);
+    return lda
+      ? quad(x,y,fA.mu,covP)-quad(x,y,fB.mu,covP)
+      : quad(x,y,fA.mu,fA.cov)-quad(x,y,fB.mu,fB.cov);
+  };
+  var acc=function(arr,lda){
+    var ok=0,i;
+    for(i=0;i<arr.length;i++)if((disc(arr[i].x,arr[i].y,lda)>0)===(arr[i].c===0))ok++;
+    return Math.round(100*ok/arr.length);
   };
   // 1-sigma ellipse of a Gaussian via 2x2 eigen-decomposition of the covariance
   var ell=function(mu,c,col){
@@ -61,11 +88,11 @@
   var cur='lda';
   var render=function(){
     var cs=getComputedStyle(document.documentElement);
-    var A=cs.getPropertyValue('--a').trim()||'#087f8c';
-    var B=cs.getPropertyValue('--b').trim()||'#3267b2';
+    var A=cs.getPropertyValue('--a').trim()||'#2f6fe0';
+    var B=cs.getPropertyValue('--b').trim()||'#00a67e';
     var bad=cs.getPropertyValue('--bad').trim()||'#b42335';
-    var line=cs.getPropertyValue('--line').trim()||'#d8e3ea';
-    var muted=cs.getPropertyValue('--muted').trim()||'#536b7a';
+    var line=cs.getPropertyValue('--line').trim()||'#d1d9e8';
+    var muted=cs.getPropertyValue('--muted').trim()||'#5a6a7a';
     var s='<line x1="'+ML+'" y1="'+(MT+PH)+'" x2="'+(ML+PW)+'" y2="'+(MT+PH)+'" stroke="'+line+'"/>'
       +'<line x1="'+ML+'" y1="'+MT+'" x2="'+ML+'" y2="'+(MT+PH)+'" stroke="'+line+'"/>';
     var t,v;
@@ -77,22 +104,21 @@
         +'<text x="'+(ML-8)+'" y="'+(v+4).toFixed(1)+'" direction="ltr" text-anchor="end" fill="'+muted+'" font-size="12">'+t+'</text>';}
     s+='<text x="'+(ML+PW/2)+'" y="'+(VH-8)+'" text-anchor="middle" direction="ltr" fill="'+muted+'" font-size="13">x\u2081</text>';
     s+='<text x="14" y="'+(MT+PH/2)+'" direction="ltr" fill="'+muted+'" font-size="13">x\u2082</text>';
-    s+='<circle cx="'+(ML+16)+'" cy="'+(MT+12)+'" r="4" fill="'+A+'"/><text x="'+(ML+26)+'" y="'+(MT+16)+'" direction="ltr" fill="'+muted+'" font-size="12">کلاس الف</text>';
-    s+='<circle cx="'+(ML+104)+'" cy="'+(MT+12)+'" r="4" fill="'+B+'"/><text x="'+(ML+114)+'" y="'+(MT+16)+'" direction="ltr" fill="'+muted+'" font-size="12">کلاس ب</text>';
     for(var p,i2=0;i2<pts.length;i2++){p=pts[i2];
       s+='<circle cx="'+px(p.x).toFixed(1)+'" cy="'+py(p.y).toFixed(1)+'" r="3.4" fill="'+(p.c?B:A)+'" fill-opacity="0.85"/>';}
-    if(cur==='lda')s+=ell(muA,covP,A)+ell(muB,covP,B);
-    else s+=ell(muA,covA,A)+ell(muB,covB,B);
+    if(cur==='lda')s+=ell(fA.mu,covP,A)+ell(fB.mu,covP,B);
+    else s+=ell(fA.mu,fA.cov,A)+ell(fB.mu,fB.cov,B);
     s+='<path d="'+march(cur==='lda')+'" fill="none" stroke="'+bad+'" stroke-width="3" stroke-linecap="round"/>';
     svg.innerHTML=s;
   };
   var upd=function(){
-    var lda=cur==='lda',ok=0,i2,p,d;
-    for(i2=0;i2<pts.length;i2++){p=pts[i2];d=disc(p.x,p.y,lda);if((d>0)===(p.c===0))ok++;}
-    if(accEl)accEl.textContent=Math.round(100*ok/pts.length)+'%';
+    var lda=cur==='lda';
+    if(accEl)accEl.textContent=acc(pts,lda)+'%';
+    if(testEl)testEl.textContent=acc(testPts,lda)+'%';
+    if(shapeEl)shapeEl.textContent=lda?'خطی':'منحنی';
     if(expl)expl.textContent=lda
-      ?'کوواریانس مشترک فرض شد؛ مرز خطی است — ساده و مقاوم'
-      :'هر کلاس کوواریانس خودش را دارد؛ مرز منحنی و انعطاف‌پذیر — دادهٔ کمتر، خطر بیش‌برازش';
+      ?'کوواریانس مشترک برازش شد؛ مرز خطی است — ساده و مقاوم'
+      :'هر کلاس کوواریانس خودش را دارد؛ مرز به بیضی بسته دور کلاس فشرده تبدیل شد — با نمونهٔ کم، خطر بیش‌برازش';
     if(bL)bL.setAttribute('aria-pressed',lda?'true':'false');
     if(bQ)bQ.setAttribute('aria-pressed',lda?'false':'true');
     render();

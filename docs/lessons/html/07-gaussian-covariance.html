@@ -23,6 +23,7 @@
 <div class="step"><div class="num">1</div><div class="stepbody"><strong>ثابت نرمال‌سازی (Normalization Constant)</strong>عبارت \(\frac{1}{\sqrt{2\pi\sigma^2}}\) فقط یک عدد است که تضمین می‌کند مساحت زیر منحنی دقیقاً ۱ شود؛ به شکل منحنی کاری ندارد.</div></div>
 <div class="step"><div class="num">2</div><div class="stepbody"><strong>توان نمایی</strong>عبارت \(-\frac{(x-\mu)^2}{2\sigma^2}\) فاصلهٔ \(x\) از میانگین را «بر حسب \(\sigma\)» می‌سنجد؛ هرچه دورتر، چگالی نمایی کم می‌شود و دنباله‌ها سریع نازک می‌شوند.</div></div>
 <div class="step"><div class="num">3</div><div class="stepbody"><strong>دو پارامتر، همهٔ داستان</strong>\(\mu\) منحنی را جابه‌جا می‌کند و \(\sigma^2\) آن را پهن یا باریک؛ شکل زنگوله‌ای خودش هرگز عوض نمی‌شود.</div></div>
+<p><strong>دو خاصیت برای ادامهٔ درس:</strong> ترکیب خطی متغیرهای گاوسی مستقل باز هم گاوسی است و برای مجموعشان واریانس‌ها جمع می‌شوند؛ به همین دلیل مجموع خطاهای کوچکِ مستقل (همان ایدهٔ حد مرکزی) و مدل‌های خطی، خروجی گاوسی می‌مانند. همچنین همین دو گشتاور اول کافی‌اند: گشتاورهای بالاتر از \(\mu\) و \(\sigma^2\) ساخته می‌شوند (مثلاً چولگی همیشه صفر است).</p>
 <h3>قاعدهٔ ۶۸-۹۵ (68-95 Rule)</h3>
 <p>دلیل محبوبیت گاوسی یک قاعدهٔ سرانگشتی است: چون شکل منحنی ثابت است، سهم هر ناحیه از جرم احتمال از قبل معلوم است؛ کافی است \(\mu\) و \(\sigma\) را بدانی تا دربارهٔ «معمول» و «غیرمعمول» قضاوت کنی.</p>
 <div class="grid3">
@@ -31,7 +32,7 @@
 <div class="card"><h3>\(\pm 3\sigma\)</h3><p>تقریباً همه‌چیز: ۹۹٫۷ درصد. آن‌که بیرون \(3\sigma\) بیفتد، کاندید ناهنجاری (Outlier) است.</p><div class="metric">99.7%</div></div>
 </div>
 <div class="formula">\[P(\mu-\sigma\le X\le\mu+\sigma)\approx 0.68,\qquad P(\mu-2\sigma\le X\le\mu+2\sigma)\approx 0.95\]</div>
-<p>مثال عددی: نمره‌ای با میانگین ۷۰ و انحراف معیار ۸؛ بازهٔ ۶۲ تا ۷۸ (یعنی \(\mu\pm\sigma\)) حدود ۶۸ درصد دانش‌آموزان را می‌گیرد و نمرهٔ ۸۶ در همان ۵ درصد بالای جدول است. برای مقایسهٔ مستقل از مقیاس، داده را یکسان‌سازی (Standardization) می‌کنیم: با \(z=\frac{x-\mu}{\sigma}\) هر گاوسی به \(N(0,1)\) تبدیل می‌شود و همهٔ قواعد بالا رویش برقرار است.</p>
+<p>مثال عددی: نمره‌ای با میانگین ۷۰ و انحراف معیار ۸؛ بازهٔ ۶۲ تا ۷۸ (یعنی \(\mu\pm\sigma\)) حدود ۶۸ درصد دانش‌آموزان را می‌گیرد و نمرهٔ ۸۶ (دو انحراف معیار بالاتر از میانگین) در ۲٫۳ درصد بالای توزیع می‌افتد. برای مقایسهٔ مستقل از مقیاس، داده را یکسان‌سازی (Standardization) می‌کنیم: با \(z=\frac{x-\mu}{\sigma}\) هر گاوسی به \(N(0,1)\) تبدیل می‌شود و همهٔ قواعد بالا رویش برقرار است.</p>
 <div class="callout warn"><strong>چگالی احتمال (Probability Density) ≠ احتمال (Probability):</strong> مقدار \(p(x)\) در یک نقطه، «احتمال آن نقطه» نیست؛ چگالی بر واحد طول است و حتی می‌تواند از ۱ بزرگ‌تر شود. برای متغیر پیوسته احتمال هر نقطهٔ منفرد صفر است و احتمالِ معنادار فقط برای یک بازه تعریف می‌شود: مساحت زیر منحنی.</div>
 <div class="formula">\[P(X\in[a,b])=\int_a^b p(x)\,dx\]</div>
 <div class="study-note"><h3>یادداشت مطالعاتی</h3>
@@ -44,14 +45,32 @@
 
 <div class="panel" id="p2" role="tabpanel"><section>
 <h2>از یک عدد به یک ماتریس: ماتریس کوواریانس (Covariance Matrix)</h2>
-<p>تا اینجا هر نمونه یک عدد بود؛ اما در عمل هر نمونه معمولاً چند ویژگی دارد: قد و وزن، دو نمرهٔ آزمون، دو کانال یک سنسور. وقتی داده را با بردار ویژگی (Feature Vector) نمایش می‌دهیم، مرکز توزیع هم بردار می‌شود: بردار میانگین (Mean Vector) \(\mu\)؛ و پراکندگی دیگر در یک عدد جا نمی‌شود: ماتریس کوواریانس (Covariance Matrix) \(\Sigma\) هم «پخش بودن هر ویژگی» و هم «هم‌تغییری جفت‌ویژگی‌ها» را نگه می‌دارد.</p>
-<div class="formula">\[\Sigma=\mathbb{E}\left[(X-\mu)(X-\mu)^{T}\right]\]</div>
-<p><strong>در دو بعد، \(\Sigma\) یک جدول ۲×۲ ساده است</strong> و هر درایه‌اش یک معنای روشن دارد:</p>
-<div class="formula">\[\Sigma=\begin{bmatrix}\sigma_x^2 &amp; \rho\,\sigma_x\sigma_y\\ \rho\,\sigma_x\sigma_y &amp; \sigma_y^2\end{bmatrix}\]</div>
-<div class="grid">
-<div class="card"><h3>قطر اصلی: واریانس‌ها</h3><p>\(\sigma_x^2\) و \(\sigma_y^2\) پراکندگی هر ویژگی را جداگانه می‌گویند؛ همیشه نامنفی‌اند و بزرگ‌ترشدنشان ابر داده را در همان جهت پهن می‌کند.</p><div class="metric">\(\operatorname{diag}(\sigma_x^2,\ \sigma_y^2)\)</div></div>
-<div class="card"><h3>بیرون قطر: کوواریانس</h3><p>\(\sigma_{xy}=\rho\,\sigma_x\sigma_y\) هم‌تغییری (Covariance) دو ویژگی است: مثبت یعنی با هم زیاد و کم می‌شوند، منفی یعنی خلاف جهت. \(\Sigma\) متقارن است، پس این دو درایه برابرند.</p><div class="metric">\(\rho\,\sigma_x\sigma_y\)</div></div>
-</div>
+<p>تا اینجا هر نمونه یک عدد بود؛ اما در عمل هر نمونه معمولاً چند ویژگی دارد: قد و وزن، دو نمرهٔ آزمون، دو کانال یک سنسور. برای دوبعدی، مرکز توزیع بردار میانگین (Mean Vector) \(\mu=(\mu_x,\mu_y)^{T}\) است و پراکندگی دیگر در یک عدد جا نمی‌شود. اما پیش از ماتریس، روشن کنیم «هم‌تغییری» دو متغیر چیست.</p>
+<h3>کوواریانس دو متغیر (Covariance)</h3>
+<p>کوواریانس، میانگینِ حاصل‌ضرب انحراف‌های دو متغیر از میانگینشان است؛ یعنی می‌سنجد «وقتی یکی از میانگین بالا می‌رود، دیگری چه می‌کند؟»:</p>
+<div class="formula">\[\operatorname{Cov}(x,y)=\mathbb{E}\big[(x-\mu_x)(y-\mu_y)\big]\]</div>
+<ul>
+<li>\(x,y\): دو متغیر تصادفی (اینجا دو ویژگی)</li>
+<li>\(\mu_x,\mu_y\): میانگین هر متغیر</li>
+<li>\(\mathbb{E}[\cdot]\): عملگر امید ریاضی (Expected Value)</li>
+</ul>
+<div class="tablewrap"><table>
+<thead><tr><th>مقدار</th><th>مفهوم</th></tr></thead>
+<tbody>
+<tr><td>\(\operatorname{Cov}(x,y)>0\)</td><td>رابطهٔ مثبت؛ معمولاً هر دو با هم افزایش یا کاهش می‌یابند.</td></tr>
+<tr><td>\(\operatorname{Cov}(x,y)<0\)</td><td>رابطهٔ منفی؛ معمولاً با افزایش یکی، دیگری کاهش می‌یابد.</td></tr>
+<tr><td>\(\operatorname{Cov}(x,y)=0\)</td><td>نبود رابطهٔ خطی؛ ناهمبستگی خطی.</td></tr>
+</tbody>
+</table></div>
+<div class="callout"><strong>یادآوری: امید ریاضی چطور محاسبه می‌شود؟</strong> برای متغیر گسسته \(E[x]=\sum_x x\,P(x)\): هر مقدار را در احتمال وقوعش ضرب و حاصل‌ها را جمع می‌کنیم. برای متغیر پیوسته همین ایده با انتگرال است: \(E[x]=\int x\,p(x)\,dx\).</div>
+<h3>از کوواریانس به ماتریس کوواریانس</h3>
+<p>ماتریس کوواریانس (Covariance Matrix) همین ایده را برای همهٔ جفت‌ویژگی‌ها همزمان نگه می‌دارد: قطر اصلی واریانس هر ویژگی و بیرون قطر کوواریانس هر جفت. با بردار ویژگی \(X=(x,y)^{T}\) و بردار میانگین \(\mu\)، تعریف ماتریسی چنین است:</p>
+<div class="formula">\[\Sigma=\mathbb{E}\big[(X-\mu)(X-\mu)^{T}\big]\]</div>
+<div class="step"><div class="num">۱</div><div class="stepbody"><strong>بردار متغیرها و میانگین</strong><div class="formula">\[X=\begin{bmatrix}x\\y\end{bmatrix},\qquad \mu=\begin{bmatrix}\mu_x\\\mu_y\end{bmatrix}\]</div></div></div>
+<div class="step"><div class="num">۲</div><div class="stepbody"><strong>حاصل‌ضرب بیرونی</strong>بردار انحراف را \(d=X-\mu=(d_x,d_y)^{T}\) بگیر؛ حاصل‌ضرب \(dd^{T}\) یک ماتریس ۲×۲ می‌سازد: مربع‌ها روی قطر و ضرب‌های متقاطع بیرون قطر:<div class="formula">\[d\,d^{T}=\begin{bmatrix}d_x^2 &amp; d_x d_y\\ d_y d_x &amp; d_y^2\end{bmatrix}\]</div></div></div>
+<div class="step"><div class="num">۳</div><div class="stepbody"><strong>گرفتن امید ریاضی</strong>امیدِ هر درایه همان واریانس یا کوواریانس است؛ مثلاً \(\mathbb{E}[d_x^2]=\sigma_x^2\) و \(\mathbb{E}[d_xd_y]=\sigma_{xy}\):<div class="formula">\[\Sigma=\begin{bmatrix}\sigma_x^2 &amp; \sigma_{xy}\\ \sigma_{xy} &amp; \sigma_y^2\end{bmatrix}\]</div></div></div>
+<p><strong>خواندن ماتریس:</strong> \(\Sigma\) چیزی جز کنار هم گذاشتن کوواریانس همهٔ جفت‌ویژگی‌ها نیست؛ با این تفاوت که واریانس هر ویژگی هم روی قطر اصلی می‌نشیند. پس قطر اصلی واریانس‌هاست (پراکندگی هر ویژگی)، بیرون قطر کوواریانس جفت‌هاست (رابطهٔ تغییرات دو ویژگی) و چون \(\sigma_{xy}=\sigma_{yx}\)، ماتریس همیشه متقارن است. بیرون قطر را می‌توان با همبستگی نوشت: \(\sigma_{xy}=\rho\,\sigma_x\sigma_y\). همین ماتریس در تحلیل مؤلفه‌های اصلی (PCA) برای خواندن جهت‌های پراکندگی و ارتباط خطی ویژگی‌ها به کار می‌رود.</p>
+<p><strong>پل به بخش قبل:</strong> اگر \((X,Y)\) گاوسی مشترک (Jointly Gaussian) باشند، هر مؤلفه به‌تنهایی گاوسی یک‌متغیره است: میانگینش مؤلفهٔ متناظر بردار میانگین و واریانسش همان درایهٔ قطری \(\Sigma\) است (توزیع حاشیه‌ای / Marginal). پس پارامترهای بخش قبل دقیقاً روی قطر \(\Sigma\) نشسته‌اند و بیرون قطر چیزی است که حالت یک‌متغیره نداشت: رابطهٔ دو ویژگی.</p>
 <h3>همبستگی (Correlation Coefficient) \(\rho\): کوواریانسِ بی‌مقیاس</h3>
 <p>مشکل کوواریانس خام وابستگی آن به واحد اندازه‌گیری است: متر را به سانتی‌متر تبدیل کن و عدد کوواریانس صد برابر می‌شود، بی‌آن‌که رابطهٔ واقعی عوض شود. راه‌حل، نرمال‌کردن با انحراف معیارهاست؛ حاصل را ضریب همبستگی (Correlation Coefficient) \(\rho\) می‌نامیم.</p>
 <div class="formula">\[\rho=\frac{\operatorname{Cov}(X,Y)}{\sigma_x\,\sigma_y},\qquad -1\le\rho\le 1\]</div>
@@ -61,30 +80,42 @@
 <div class="card"><h3>\(\rho = 0\)</h3><p>بی‌همبستگی خطی: بیضی نمی‌چرخد و محورهایش هم‌راستاست؛ «کوواریانس صفر» نه لزوماً «استقلال».</p><div class="metric">\(\rho = 0\)</div></div>
 <div class="card"><h3>\(\rho = -1\)</h3><p>همبستگی خطی کامل و نزولی: یکی بالا برود دیگری پایین می‌رود؛ باز هم داده روی یک خط.</p><div class="metric">\(\rho = -1\)</div></div>
 </div>
+<p><strong>همبستگی، پیش‌بینیِ کمّی است:</strong> در گاوسی مشترک، دیدن \(Y\) عدم‌قطعیت \(X\) را کم می‌کند و بهترین پیش‌بینی خطی چنین است:</p>
+<div class="formula">\[\begin{aligned}\mathbb{E}[X\mid Y=y]&=\mu_x+\rho\,\frac{\sigma_x}{\sigma_y}\,(y-\mu_y),\\\operatorname{Var}(X\mid Y)&=\sigma_x^2\,(1-\rho^2).\end{aligned}\]</div>
+<p>هرچه \(|\rho|\) بزرگ‌تر باشد شیب پیش‌بینی تندتر و واریانس باقی‌مانده کمتر است؛ در \(\rho=\pm1\) واریانس شرطی صفر می‌شود و داده روی یک خط می‌افتد — همان حالت منحط. این رابطه توضیح می‌دهد چرا \(\rho\) بزرگ یعنی «اطلاعات تازهٔ کم» از ویژگی دوم.</p>
 <div class="callout"><strong>کوواریانس صفر ≠ استقلال:</strong> کوواریانس فقط رابطهٔ «خطی» را می‌سنجد؛ اگر رابطهٔ داده‌ها منحنی باشد، کوواریانس می‌تواند صفر شود بی‌آن‌که دو متغیر مستقل باشند. اما برای توزیع گاوسی مشترک (Jointly Gaussian)، کوواریانس صفر دقیقاً به‌معنای استقلال است — یک امتیاز ویژهٔ گاوسی.</div>
 <p>شرط اعتبار یک ماتریس کوواریانس در دو بعد: \(\sigma_x^2>0\) و \(\sigma_x^2\sigma_y^2-\sigma_{xy}^2>0\)؛ یعنی \(|\rho|<1\). ماتریسی با \(\rho=1.2\) از نظر ریاضی «کوواریانس» نیست و در تمرین‌ها با همین آزمون ردش می‌کنیم.</p>
 <div class="study-note"><h3>یادداشت مطالعاتی</h3>
 <p>ماتریس کوواریانس (Covariance Matrix) تعمیم واریانس به فضای چندبعدی است؛ به همین دلیل \(\Sigma\) همیشه متقارن است و برای توزیع غیرمنحط، مثبت‌معین.</p>
+<p>در عمل \(\Sigma\) را از نمونه‌ها برآورد می‌کنیم: میانگینِ حاصل‌ضرب بیرونیِ \((x_i-\hat\mu)(x_i-\hat\mu)^{T}\) و تقسیم بر \(n-1\). همین برآوردگر در درس‌های ۸ و ۹ وارد محاسبه می‌شود.</p>
 <p>ضریب همبستگی (Correlation Coefficient) \(\rho\) نسخهٔ بی‌مقیاس کوواریانس است و در بازهٔ −۱ تا ۱ محدود می‌ماند؛ چون مستقل از واحد است، ابزار درست برای مقایسهٔ زوج‌ویژگی‌های با مقیاس متفاوت همین \(\rho\) است، نه کوواریانس خام.</p>
 <p>دربارهٔ مقیاس ویژگی‌ها حساس باش: تغییر واحد اندازه‌گیری مقادیر \(\Sigma\) را تغییر می‌دهد و فاصلهٔ اقلیدسی خام را گمراه می‌کند؛ راه‌حل: یکسان‌سازی (Standardization) یا فاصلهٔ ماهالانوبیس (درس ۸).</p>
-<p><strong>ترمینولوژی این بخش:</strong> بردار ویژگی (Feature Vector)، بردار میانگین (Mean Vector)، ماتریس کوواریانس (Covariance Matrix)، همبستگی (Correlation Coefficient)، مثبت‌معین (Positive Definite)، توزیع منحط (Degenerate Distribution)، استقلال (Independence).</p>
+<p><strong>ترمینولوژی این بخش:</strong> کوواریانس (Covariance)، امید ریاضی (Expected Value)، بردار ویژگی (Feature Vector)، بردار میانگین (Mean Vector)، ماتریس کوواریانس (Covariance Matrix)، همبستگی (Correlation Coefficient)، ناهمبستگی (Uncorrelated)، مثبت‌معین (Positive Definite)، توزیع منحط (Degenerate Distribution)، توزیع گاوسی مشترک (Jointly Gaussian)، توزیع حاشیه‌ای (Marginal Distribution)، امید شرطی (Conditional Expectation)، استقلال (Independence).</p>
 </div>
 </section></div>
 
 <div class="panel" id="p3" role="tabpanel"><section>
 <h2>آزمایشگاه تعاملی: هندسهٔ بیضی‌های هم‌چگالی</h2>
-<p>زیر، ۱۸۰ نمونه از یک توزیع گاوسی دوبعدی (Bivariate Gaussian) با میانگین صفر رسم شده و روی آن دو بیضی هم‌چگالی (Iso-density Ellipse) می‌بینی: بیضی داخلی سطح \(1\sigma\) و بیضی بیرونی سطح \(2\sigma\) است؛ یعنی مرزِ فاصلهٔ ماهالانوبیس \(d_M=2\). توجه: برخلاف قاعدهٔ ۶۸-۹۵ یک‌بعدیِ درس قبل، در دو بعد این بیضی فقط حدود ۸۶٫۵ درصد جرم احتمال را در بر می‌گیرد؛ بیضیِ ۹۵ درصد در دو بعد \(d_M\approx 2.45\) دارد (درس بعد دربارهٔ d_M بیشتر می‌گوید). نقاط با seed ثابت تولید می‌شوند؛ پس با حرکت لغزنده‌ها فقط شکل ابر داده عوض می‌شود و نقاط نمی‌پرند.</p>
-<div class="row"><label for="l7-sx">انحراف معیار x (\(\sigma_x\))</label></div>
-<input class="range" id="l7-sx" max="2" min="0.5" step="0.1" type="range" value="1">
-<div class="row"><label for="l7-sy">انحراف معیار y (\(\sigma_y\))</label></div>
-<input class="range" id="l7-sy" max="2" min="0.5" step="0.1" type="range" value="1">
-<div class="row"><label for="l7-rho">همبستگی \(\rho\)</label></div>
-<input class="range" id="l7-rho" max="0.95" min="-0.95" step="0.05" type="range" value="0">
+<p>زیر، ۱۸۰ نمونه از یک توزیع گاوسی دوبعدی (Bivariate Gaussian) با میانگین صفر رسم شده و روی آن دو بیضی هم‌چگالی (Iso-density Ellipse) می‌بینی: بیضی داخلی مرز \(d_M=1\) و بیضی بیرونی مرز \(d_M=2\) است (\(d_M\) همان فاصلهٔ ماهالانوبیس است؛ درس بعد). برخلاف قاعدهٔ ۶۸-۹۵ یک‌بعدیِ همین درس، در دو بعد بیضیِ \(d_M=2\) فقط حدود ۸۶٫۵ درصد جرم احتمال را در بر می‌گیرد و برای پوشش ۹۵ درصد باید تا \(d_M\approx 2.45\) رفت. نقاط با seed ثابت تولید می‌شوند؛ پس با حرکت لغزنده‌ها فقط شکل ابر داده عوض می‌شود و نقاط نمی‌پرند.</p>
+<div class="l7-lab">
+<div class="l7-side">
+<div class="l7-ctl"><label for="l7-sx">انحراف معیار \(\sigma_x\)</label><span class="l7-val" dir="ltr" id="l7-sx-v">1.0</span><input class="range" id="l7-sx" max="2" min="0.5" step="0.1" type="range" value="1"></div>
+<div class="l7-ctl"><label for="l7-sy">انحراف معیار \(\sigma_y\)</label><span class="l7-val" dir="ltr" id="l7-sy-v">1.0</span><input class="range" id="l7-sy" max="2" min="0.5" step="0.1" type="range" value="1"></div>
+<div class="l7-ctl"><label for="l7-rho">همبستگی \(\rho\)</label><span class="l7-val" dir="ltr" id="l7-rho-v">0.00</span><input class="range" id="l7-rho" max="0.95" min="-0.95" step="0.05" type="range" value="0"></div>
+</div>
+<div class="l7-chart">
 <svg id="l7-lab" class="chart" viewBox="0 0 640 320" role="img" aria-label="پراکندگی ۱۸۰ نمونهٔ گاوسی دوبعدی با بیضی‌های هم‌چگالی یک و دو انحراف معیار"></svg>
-<div class="grid3">
-<div class="card"><p>چرخش \(\theta\) (درجه)</p><div class="metric" id="l7-theta">0.0°</div></div>
-<div class="card"><p>نیم‌قطر بزرگ \(\sqrt{\lambda_+}\)</p><div class="metric" id="l7-r1">1.00</div></div>
-<div class="card"><p>نیم‌قطر کوچک \(\sqrt{\lambda_-}\)</p><div class="metric" id="l7-r2">1.00</div></div>
+<ul class="l7-legend">
+<li><i class="l7-sw" aria-hidden="true"></i>بیضی ۱σ</li>
+<li><i class="l7-sw l7-sw-b" aria-hidden="true"></i>بیضی ۲σ</li>
+<li><i class="l7-sw l7-sw-dot" aria-hidden="true"></i>نمونه‌ها</li>
+</ul>
+</div>
+<div class="l7-metrics" aria-live="polite">
+<div class="l7-readout"><span>چرخش \(\theta\) (درجه)</span><b dir="ltr" id="l7-theta">0.0°</b></div>
+<div class="l7-readout"><span>نیم‌قطر بزرگ \(\sqrt{\lambda_+}\)</span><b dir="ltr" id="l7-r1">1.00</b></div>
+<div class="l7-readout l7-m-b"><span>نیم‌قطر کوچک \(\sqrt{\lambda_-}\)</span><b dir="ltr" id="l7-r2">1.00</b></div>
+</div>
 </div>
 <div class="callout" id="l7-expl">با \(\rho=0\) کوواریانس صفر است: بیضی نمی‌چرخد و محورهای اصلی با محورهای مختصات هم‌راستا (Aligned) هستند؛ لغزنده‌ها را جابه‌جا کن تا علامت و اندازهٔ \(\rho\) اثرش را ببینی.</div>
 <h3>سه آزمایش پیشنهادی</h3>
@@ -96,6 +127,7 @@
 <div class="formula">\[\theta=\frac{1}{2}\operatorname{atan2}\!\left(2\rho\,\sigma_x\sigma_y,\ \sigma_x^2-\sigma_y^2\right)\]</div>
 <div class="formula">\[\lambda_{\pm}=\frac{\sigma_x^2+\sigma_y^2}{2}\pm\sqrt{\left(\frac{\sigma_x^2-\sigma_y^2}{2}\right)^{2}+\rho^2\sigma_x^2\sigma_y^2}\]</div>
 <p>این دو فرمول، تجزیهٔ ویژه (Eigendecomposition) ماتریس متقارن ۲×۲ را در فرم بسته می‌دهند: ویژه‌مقدار (Eigenvalue)های \(\lambda_+\) و \(\lambda_-\) پراکندگی در دو جهت اصلی‌اند و نیم‌قطر بیضی در هر جهت، جذر همان ویژه‌مقدار است. زاویهٔ \(\theta\) جهتِ محور بزرگ (ویژه‌بردارِ \(\lambda_+\)) را می‌دهد؛ اگر کوواریانس صفر باشد \(\theta\) صفر یا ۹۰ درجه است: بیضی بدون چرخش. در نمودار بیضی با زاویهٔ −\(\theta\) رسم می‌شود چون محور y در دستگاه SVG رو به پایین است.</p>
+<p>جمع ویژه‌ها با ردِ ماتریس (Trace) و حاصل‌ضربشان با دترمینان برابر است: \(\lambda_++\lambda_-=\operatorname{tr}\Sigma\) و \(\lambda_+\lambda_-=\det\Sigma\)؛ پس مساحت بیضی با \(\sqrt{\det\Sigma}\) مقیاس می‌گیرد و «پراکندگی کل» همان \(\operatorname{tr}\Sigma\) است. ضریب \(c^2\) در معادلهٔ بیضی هم کوانتایل توزیع کایدو (Chi-square) با ۲ درجهٔ آزادی است؛ به همین دلیل در دو بعد «۲σ» دیگر ۹۵٪ را نمی‌پوشاند.</p>
 <p>نمونه‌ها به‌صورت قطعی (Deterministic) تولید می‌شوند: یک مولد هم‌نهشتی خطی (LCG) با seed ثابت جفت‌های یکنواخت می‌سازد، تبدیل باکس–مولر (Box–Muller) آن‌ها را به نرمال استاندارد تبدیل می‌کند و ترکیب خطی \(X=\sigma_x z_x\) و \(Y=\sigma_y(\rho z_x+\sqrt{1-\rho^2}\,z_y)\) همبستگی خواسته‌شده را تزریق می‌کند (همان ایدهٔ تجزیهٔ چولسکی / Cholesky).</p>
 <p><strong>ترمینولوژی این بخش:</strong> توزیع گاوسی دوبعدی (Bivariate Gaussian)، بیضی هم‌چگالی (Iso-density Ellipse)، ویژه‌مقدار (Eigenvalue)، ویژه‌بردار (Eigenvector)، جهت‌گیری (Orientation)، فاصلهٔ ماهالانوبیس (Mahalanobis Distance).</p>
 </div>
@@ -146,6 +178,11 @@
 <td>\(\mu\)؛ مرکز توزیع و محل قلهٔ منحنی زنگوله‌ای.</td>
 </tr>
 <tr>
+<td>امید ریاضی</td>
+<td>Expected Value</td>
+<td>\(\mathbb{E}[\cdot]\)؛ میانگین وزنی مقادیر با وزن احتمال (گسسته: \(\sum_x xP(x)\))؛ پایهٔ تعریف واریانس و کوواریانس.</td>
+</tr>
+<tr>
 <td>واریانس</td>
 <td>Variance</td>
 <td>\(\sigma^2\)؛ میانگین مربع فاصلهٔ داده‌ها از میانگین؛ سنجهٔ پراکندگی.</td>
@@ -164,6 +201,26 @@
 <td>ماتریس کوواریانس</td>
 <td>Covariance Matrix</td>
 <td>\(\Sigma\)؛ قطرش واریانس‌ها و بیرون قطرش کوواریانس جفت‌ویژگی‌هاست.</td>
+</tr>
+<tr>
+<td>گاوسی مشترک</td>
+<td>Jointly Gaussian</td>
+<td>توزیع چندمتغیره‌ای که هر مؤلفه و هر ترکیب خطی‌شان گاوسی است؛ در آن کوواریانس صفر یعنی استقلال.</td>
+</tr>
+<tr>
+<td>توزیع حاشیه‌ای</td>
+<td>Marginal Distribution</td>
+<td>توزیع یک مؤلفه وقتی بقیه نادیده گرفته شوند؛ در گاوسی، میانگین مؤلفه و درایهٔ قطری \(\Sigma\).</td>
+</tr>
+<tr>
+<td>امید شرطی</td>
+<td>Conditional Expectation</td>
+<td>\(\mathbb{E}[X\mid Y]\)؛ بهترین پیش‌بینی \(X\) با دانستن \(Y\)؛ در گاوسی مشترک خطی است.</td>
+</tr>
+<tr>
+<td>مثبت‌معین</td>
+<td>Positive Definite</td>
+<td>ماتریسی که \(v^{T}\Sigma v>0\) برای هر بردار ناصفر؛ شرط معتبر بودن \(\Sigma\).</td>
 </tr>
 <tr>
 <td>همبستگی</td>

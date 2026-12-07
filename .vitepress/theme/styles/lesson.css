@@ -299,7 +299,7 @@
 }
 
 .l-lesson .metric {
-  font-size: 1.5rem;
+  font-size: 1.1rem;
   font-weight: 900;
   color: var(--a);
   direction: ltr;
@@ -324,6 +324,261 @@
   background: var(--card);
   border-radius: 0.75rem;
   display: block;
+}
+
+/* Lesson 7 lab: same three-column shape as lesson 8. In RTL the sliders sit
+   on the right, the chart in the middle, and the live values on the left. */
+.l-lesson .l7-lab {
+  display: grid;
+  grid-template-columns: minmax(10.5rem, 13.5rem) minmax(0, 1fr) minmax(8.5rem, 10rem);
+  grid-template-areas: 'side chart metrics';
+  gap: 1rem;
+  align-items: start;
+  margin: 0.75rem 0 1rem;
+}
+
+.l-lesson .l7-side {
+  grid-area: side;
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+}
+
+.l-lesson .l7-chart {
+  grid-area: chart;
+  min-width: 0;
+}
+
+.l-lesson .l7-ctl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 0.5rem;
+}
+
+.l-lesson .l7-ctl label {
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.l-lesson .l7-val {
+  font-size: 0.86rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.l-lesson .l7-ctl .range {
+  grid-column: 1 / -1;
+}
+
+.l-lesson .l7-metrics {
+  grid-area: metrics;
+  display: grid;
+  align-content: start;
+  gap: 0.45rem;
+}
+
+.l-lesson .l7-readout {
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  background: var(--soft);
+  padding: 0.4rem 0.6rem;
+}
+
+.l-lesson .l7-readout > span {
+  display: block;
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.l-lesson .l7-readout b {
+  display: block;
+  font-size: 1.05rem;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  color: var(--a);
+}
+
+.l-lesson .l7-m-b b { color: var(--b); }
+
+.l-lesson .l7-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.l-lesson .l7-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+}
+
+.l-lesson .l7-sw {
+  display: inline-block;
+  inline-size: 0.9rem;
+  block-size: 0.9rem;
+  border: 2px solid var(--a);
+  border-radius: 50%;
+}
+
+.l-lesson .l7-sw-b {
+  border-color: var(--b);
+}
+
+.l-lesson .l7-sw-dot {
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border: 0;
+  background: var(--b);
+  opacity: 0.55;
+}
+
+/* Lesson 8 lab: sliders beside the chart (right in RTL), compact readouts on
+   the other side, so the whole experiment fits on one screen. */
+.l-lesson .l8-lab {
+  display: grid;
+  grid-template-columns: minmax(8.5rem, 10rem) minmax(0, 1fr) minmax(8.5rem, 10rem);
+  grid-template-areas: 'side chart metrics';
+  gap: 0.85rem;
+  align-items: start;
+  margin: 0.75rem 0 1rem;
+}
+
+.l-lesson .l8-side {
+  grid-area: side;
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+}
+
+.l-lesson .l8-chart {
+  grid-area: chart;
+  min-width: 0;
+}
+
+.l-lesson .l8-ctl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 0.4rem;
+}
+
+.l-lesson .l8-ctl label {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.l-lesson .l8-val {
+  font-size: 0.82rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+}
+
+.l-lesson .l8-ctl .range {
+  grid-column: 1 / -1;
+}
+
+.l-lesson .l8-metrics {
+  grid-area: metrics;
+  display: grid;
+  align-content: start;
+  gap: 0.45rem;
+}
+
+.l-lesson .l8-readout {
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  background: var(--soft);
+  padding: 0.4rem 0.6rem;
+}
+
+.l-lesson .l8-readout > span {
+  display: block;
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.l-lesson .l8-readout b {
+  display: block;
+  font-size: 1.05rem;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  color: var(--a);
+}
+
+.l-lesson .l8-m-eu b { color: var(--b); }
+.l-lesson .l8-m-p b { color: var(--warn); }
+
+.l-lesson .l8-hint {
+  margin: 0.15rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.l-lesson .l8-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.8rem;
+  margin: 0.45rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.l-lesson .l8-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+}
+
+.l-lesson .l8-sw {
+  display: inline-block;
+  inline-size: 0.85rem;
+  block-size: 0.85rem;
+  border: 2px solid var(--a);
+  border-radius: 50%;
+}
+
+.l-lesson .l8-sw-2 { opacity: 0.55; }
+.l-lesson .l8-sw-3 { opacity: 0.3; }
+.l-lesson .l8-sw-k { border-color: var(--warn); }
+.l-lesson .l8-sw-eu { border-color: var(--b); border-style: dashed; }
+
+.l-lesson .l8-sw-data,
+.l-lesson .l8-sw-dot {
+  border: 0;
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+}
+
+.l-lesson .l8-sw-data { background: var(--b); opacity: 0.55; }
+.l-lesson .l8-sw-dot { background: var(--bad); }
+
+@media (max-width: 1000px) {
+  .l-lesson .l8-lab {
+    grid-template-columns: minmax(8.5rem, 10rem) minmax(0, 1fr);
+    grid-template-areas: 'side chart' 'metrics metrics';
+  }
+
+  .l-lesson .l8-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .l-lesson .l8-hint { grid-column: 1 / -1; }
 }
 
 .l-lesson .notice {
@@ -360,6 +615,158 @@
 .l-lesson .tabnav .btn:disabled {
   opacity: 0.45;
   cursor: default;
+}
+
+/* Lesson 9 lab: mode buttons beside the chart (right in RTL), compact score
+   readouts on the left, so controls, chart and accuracies share one screen. */
+.l-lesson .l9-lab {
+  display: grid;
+  grid-template-columns: minmax(9rem, 11rem) minmax(0, 1fr) minmax(8.25rem, 9.75rem);
+  grid-template-areas: 'side chart metrics';
+  gap: 0.8rem;
+  align-items: start;
+  margin: 0.75rem 0 0.5rem;
+}
+
+.l-lesson .l9-side {
+  grid-area: side;
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+}
+
+.l-lesson .l9-chart {
+  grid-area: chart;
+  min-width: 0;
+}
+
+.l-lesson .l9-metrics {
+  grid-area: metrics;
+  display: grid;
+  align-content: start;
+  gap: 0.45rem;
+}
+
+.l-lesson .l9-mode {
+  display: block;
+  inline-size: 100%;
+  border-radius: 0.7rem;
+  padding: 0.5rem 0.6rem;
+  font-size: 0.84rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.l-lesson .l9-mode small {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.l-lesson .l9-mode[aria-pressed='true'] {
+  background: var(--a);
+  border-color: var(--a);
+  color: #fff;
+}
+
+.l-lesson .l9-mode[aria-pressed='true'] small {
+  color: inherit;
+  opacity: 0.85;
+}
+
+.l-lesson .l9-readout {
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  background: var(--soft);
+  padding: 0.4rem 0.6rem;
+}
+
+.l-lesson .l9-readout > span {
+  display: block;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.l-lesson .l9-readout b {
+  display: block;
+  font-size: 1.05rem;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  color: var(--a);
+}
+
+.l-lesson .l9-m-test b {
+  color: var(--b);
+}
+
+.l-lesson .l9-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.9rem;
+  margin: 0.45rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.l-lesson .l9-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+}
+
+.l-lesson .l9-sw {
+  display: inline-block;
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: 50%;
+  background: var(--a);
+}
+
+.l-lesson .l9-sw-b {
+  background: var(--b);
+}
+
+.l-lesson .l9-sw-ell {
+  inline-size: 0.85rem;
+  block-size: 0.85rem;
+  border: 2px solid var(--a);
+  background: none;
+}
+
+.l-lesson .l9-sw-line {
+  inline-size: 1rem;
+  block-size: 0;
+  border-radius: 0;
+  border-top: 2.5px solid var(--bad);
+  background: none;
+}
+
+@media (max-width: 1000px) {
+  .l-lesson .l9-lab {
+    grid-template-columns: minmax(9rem, 11rem) minmax(0, 1fr);
+    grid-template-areas: 'side chart' 'metrics metrics';
+  }
+
+  .l-lesson .l9-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .l-lesson .l9-lab {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'chart' 'side' 'metrics';
+  }
+
+  .l-lesson .l9-metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .l-lesson .study-note {
@@ -426,10 +833,32 @@
   margin: 0.25rem 0;
 }
 
+@media (max-width: 1000px) {
+  .l-lesson .l7-lab {
+    grid-template-columns: minmax(10.5rem, 13.5rem) minmax(0, 1fr);
+    grid-template-areas: 'side chart' 'metrics metrics';
+  }
+
+  .l-lesson .l7-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 720px) {
   .l-lesson { font-size: 1rem; }
   .l-lesson .grid,
   .l-lesson .grid3 { grid-template-columns: 1fr; }
+  .l-lesson .l7-lab {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'chart' 'side' 'metrics';
+  }
+  .l-lesson .l7-metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .l-lesson .l8-lab {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'chart' 'side' 'metrics';
+  }
   .l-lesson .hero { border-radius: 1.2rem; }
 }
 
