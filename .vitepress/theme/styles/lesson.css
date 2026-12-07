@@ -769,6 +769,164 @@
   }
 }
 
+/* Lesson 6 lab: threshold slider and the score densities share the start side
+   (right in RTL), the ROC sits beside them in a narrower column, and the four
+   readouts line up in one compact row underneath. */
+.l-lesson .l6-lab {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(15rem, 1fr);
+  grid-template-areas: 'main roc' 'metrics metrics';
+  gap: 0.5rem 0.9rem;
+  align-items: start;
+  margin: 0.5rem 0 0.4rem;
+}
+
+.l-lesson .l6-main {
+  grid-area: main;
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.l-lesson .l6-roc {
+  grid-area: roc;
+  align-self: center;
+  justify-self: center;
+  min-width: 0;
+  inline-size: min(100%, 20rem);
+}
+
+.l-lesson .l6-ctl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 0.5rem;
+}
+
+.l-lesson .l6-ctl label {
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.l-lesson .l6-val {
+  font-size: 0.9rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+}
+
+.l-lesson .l6-ctl .range {
+  grid-column: 1 / -1;
+}
+
+.l-lesson .l6-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.l-lesson .l6-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+}
+
+.l-lesson .l6-sw-line {
+  display: inline-block;
+  inline-size: 1rem;
+  block-size: 0;
+  border-top: 2.5px solid var(--a);
+}
+
+.l-lesson .l6-sw-line-b {
+  border-top-color: var(--b);
+}
+
+.l-lesson .l6-sw-area {
+  display: inline-block;
+  inline-size: 0.85rem;
+  block-size: 0.55rem;
+  border-radius: 2px;
+  opacity: 0.4;
+}
+
+.l-lesson .l6-sw-fp {
+  background: var(--warn);
+}
+
+.l-lesson .l6-sw-fn {
+  background: var(--bad);
+}
+
+.l-lesson .l6-sw-dot {
+  display: inline-block;
+  inline-size: 0.6rem;
+  block-size: 0.6rem;
+  border-radius: 50%;
+  background: var(--bad);
+}
+
+.l-lesson .l6-metrics {
+  grid-area: metrics;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin-top: 0.25rem;
+}
+
+.l-lesson .l6-readout {
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  background: var(--soft);
+  padding: 0.35rem 0.55rem;
+}
+
+.l-lesson .l6-readout > span {
+  display: block;
+  font-size: 0.74rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.l-lesson .l6-readout b {
+  display: block;
+  font-size: 1rem;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+  color: var(--a);
+}
+
+.l-lesson .l6-m-fpr b {
+  color: var(--warn);
+}
+
+.l-lesson .l6-m-auc b {
+  color: var(--b);
+}
+
+@media (max-width: 899px) {
+  .l-lesson .l6-lab {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'main' 'roc' 'metrics';
+  }
+
+  .l-lesson .l6-roc {
+    justify-self: center;
+    inline-size: min(100%, 22rem);
+  }
+
+  .l-lesson .l6-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .l-lesson .study-note {
   margin-top: 1.25rem;
   padding: 1.1rem 1.25rem;
